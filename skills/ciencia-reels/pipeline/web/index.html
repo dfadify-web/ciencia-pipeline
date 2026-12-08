@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ciencia · seguimiento en vivo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0b0c12;--panel:#12141d;--line:#232736;--txt:#e5deca;--mut:#8d8a9a;--nar:#f07820;--ama:#ffc94a;--cian:#2fb6e8;--ok:#4ec060;--err:#e8503a;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+body{background-image:radial-gradient(#1a1d2a 1px,transparent 1px);background-size:4px 4px}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:2px solid var(--line);background:#0b0c12ee;position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+h1{font:700 18px var(--mono);letter-spacing:2px;margin:0;color:var(--ama)}
+h1 b{color:var(--nar)}
+select{background:var(--panel);color:var(--txt);border:2px solid var(--line);padding:6px 8px;font:13px var(--mono)}
+.pill{font:12px var(--mono);padding:4px 10px;border:2px solid var(--line);background:var(--panel)}
+.pill.vivo{border-color:var(--ok);color:var(--ok)}
+.pill.vivo::before{content:"● ";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+main{padding:18px 22px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 380px}
+.box{background:var(--panel);border:2px solid var(--line);box-shadow:4px 4px 0 #05060a;min-width:0}
+.box>h2{margin:0;padding:8px 12px;font:700 12px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--line);display:flex;justify-content:space-between}
+.box>.in{padding:12px}
+#flujo{grid-column:1/-1}
+#etapas{display:flex;flex-wrap:wrap;gap:10px;padding:14px}
+.et{position:relative;flex:1 1 150px;max-width:190px;padding:10px 10px 8px;border:2px solid var(--line);background:#0e1018;font:12px var(--mono);transition:all .3s}
+.et .n{color:var(--mut);font-size:10px}
+.et .nom{font-weight:700;margin:2px 0 6px}
+.et .ms{color:var(--mut);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.et .bar{height:4px;background:#1b1e2b;margin-top:6px}.et .bar i{display:block;height:100%;width:0;background:var(--cian);transition:width .4s}
+.et.activa{border-color:var(--cian);box-shadow:0 0 0 2px #2fb6e855,0 0 18px #2fb6e844;animation:pulso 1.4s ease-in-out infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 2px #2fb6e822,0 0 28px #2fb6e866}}
+.et.ok{border-color:#2f7a3a}.et.ok .nom::after{content:" ✔";color:var(--ok)}
+.et.aviso{border-color:#a8742e}.et.aviso .nom::after{content:" !";color:var(--ama)}
+.et.error{border-color:var(--err)}.et.error .nom::after{content:" ✖";color:var(--err)}
+.et .it{position:absolute;top:6px;right:8px;color:var(--ama);font-size:10px}
+#ahora .in{min-height:420px;display:flex;flex-direction:column;gap:10px}
+#ahoraTit{font:700 16px var(--mono);color:var(--ama)}
+#ahoraMsg{color:var(--mut)}
+#ahoraVista{flex:1;display:flex;align-items:center;justify-content:center;min-height:340px;background:#090a10;border:2px solid var(--line);position:relative;overflow:hidden}
+#ahoraVista img{max-width:100%;max-height:560px;image-rendering:pixelated}
+#log{max-height:640px;overflow:auto;font:12px/1.5 var(--mono)}
+.ev{padding:6px 10px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:58px 1fr;gap:6px;cursor:pointer}
+.ev:hover{background:#171a26}
+.ev .h{color:var(--mut)}
+.ev .e{color:var(--cian)}.ev.ok .e{color:var(--ok)}.ev.error .e{color:var(--err)}.ev.aviso .e{color:var(--ama)}
+.ev img{max-width:100%;max-height:70px;margin-top:4px;image-rendering:pixelated}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font:12px var(--mono)}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:400}
+tr.top td{color:var(--ama)}
+.barra{height:8px;background:#1b1e2b;min-width:60px}.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--nar),var(--ama))}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{border:2px solid var(--line);background:#0e1018;padding:8px;font-size:12px}
+.card h3{margin:0 0 6px;font:700 12px var(--mono);color:var(--ama)}
+.card .v3{height:220px;background:#090a10;position:relative}
+.card img{width:100%;image-rendering:pixelated;display:block}
+.esc{border-left:4px solid var(--nar);padding:8px 10px;background:#0e1018;margin-bottom:8px;font-size:13px}
+.esc .k{font:11px var(--mono);color:var(--mut)}
+.esc .tx{margin:4px 0}
+.esc .tx em{color:var(--ama);font-style:normal;font-weight:700}
+.esc .pl{color:#b8bccb;font-size:12px}
+canvas.wave{width:100%;height:120px;display:block;background:#090a10;border:2px solid var(--line)}
+.prog{height:22px;background:#1b1e2b;border:2px solid var(--line);position:relative;margin:8px 0}
+.prog i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--cian) 0 8px,#1a6a9a 8px 10px);transition:width .4s}
+.prog span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 11px var(--mono);mix-blend-mode:difference}
+.nota{font:700 64px var(--mono);color:var(--ama);line-height:1}
+.nota.buena{color:var(--ok)}
+ul{margin:6px 0;padding-left:18px}
+.vacio{color:var(--mut);font:12px var(--mono);padding:8px}
+video{max-width:100%;max-height:640px;background:#000;display:block;margin:auto}
+.cmp{position:relative;max-width:420px;margin:auto;user-select:none}
+.cmp img{width:100%;display:block;image-rendering:pixelated}
+.cmp .b{position:absolute;inset:0;overflow:hidden;width:50%;border-right:2px solid var(--ama)}
+.cmp .b img{width:auto;height:100%;max-width:none}
+.tag{display:inline-block;font:10px var(--mono);padding:1px 6px;border:1px solid var(--line);margin:2px 2px 0 0;color:var(--mut)}
+.tag.mal{border-color:var(--err);color:var(--err)}
+</style>
+</head>
+<body>
+<header>
+  <h1>CIENCIA<b>·</b>EN VIVO</h1>
+  <select id="sel"></select>
+  <span class="pill" id="estado">conectando…</span>
+  <span class="pill" id="tiempo">0:00</span>
+  <span class="pill" id="etapaAct">—</span>
+  <span class="pill" id="notaHdr">nota —</span>
+</header>
+<main>
+  <section class="box" id="flujo"><h2><span>Pipeline</span><span id="iter"></span></h2><div id="etapas"></div></section>
+  <section class="box" id="ahora"><h2><span>Ahora mismo</span><span id="ahoraHora"></span></h2>
+    <div class="in"><div id="ahoraTit">Esperando…</div><div id="ahoraMsg"></div><div id="ahoraVista"><div class="vacio">sin vista todavía</div></div></div></section>
+  <section class="box"><h2><span>Registro</span><span id="nev">0</span></h2><div id="log"></div></section>
+  <section class="box full"><h2>1 · Temas candidatos</h2><div class="in" id="secTemas"><div class="vacio">—</div></div></section>
+  <section class="box full"><h2>2 · Hooks y técnicas de retención</h2><div class="in" id="secRet"><div class="vacio">—</div></div></section>
+  <section class="box full"><h2><span>3 · Guion y plan de planos</span><span id="guionInfo"></span></h2><div class="in" id="secGuion"><div class="vacio">—</div></div></section>
+  <section class="box full"><h2>4 · Modelos 3D (versiones)</h2><div class="in"><div class="grid" id="secModelos"><div class="vacio">—</div></div></div></section>
+  <section class="box"><h2>5 · Audio</h2><div class="in" id="secAudio"><div class="vacio">—</div></div></section>
+  <section class="box"><h2>6 · Render</h2><div class="in" id="secRender"><div class="vacio">—</div></div></section>
+  <section class="box full"><h2>7 · Fotogramas y grading (antes / después)</h2><div class="in"><div class="grid" id="secImgs"><div class="vacio">—</div></div></div></section>
+  <section class="box full"><h2>8 · Revisión de animaciones (QA automático)</h2><div class="in" id="secQA"><div class="vacio">—</div></div></section>
+  <section class="box"><h2>9 · Agente revisor 3D</h2><div class="in" id="secRev"><div class="vacio">—</div></div></section>
+  <section class="box"><h2>10 · Puntuación</h2><div class="in" id="secNota"><div class="vacio">—</div></div></section>
+  <section class="box full"><h2>11 · Entrega</h2><div class="in" id="secEntrega"><div class="vacio">—</div></div></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let SLUG = new URLSearchParams(location.search).get('v'), ETAPAS = [], EV = [], es = null;
+const F = (p) => `/f/${encodeURIComponent(SLUG)}/${p}`;
+const hora = (t) => new Date(t).toLocaleTimeString('es-ES', { hour12: false });
+
+// ---------- visor 3D (una sola escena WebGL compartida por todos los visores para no agotar contextos) ----------
+const R3 = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R3.setPixelRatio(1); R3.outputColorSpace = THREE.SRGBColorSpace;
+const visores = [];
+function visor(el, url, pix = true) {
+  const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xdde4ff, 0x2a1c16, 1.6));
+  const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(2, 4, 3); sc.add(d);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 200);
+  const cv = document.createElement('canvas'); cv.style.cssText = 'width:100%;height:100%;display:block;image-rendering:pixelated'; el.appendChild(cv);
+  const ctx = cv.getContext('2d'); const ctl = new OrbitControls(cam, cv); ctl.autoRotate = true; ctl.autoRotateSpeed = 2.5; ctl.enableDamping = true;
+  const v = { el, sc, cam, ctx, cv, ctl, pix, ok: false };
+  new GLTFLoader().load(url, (g) => {
+    g.scene.traverse((o) => { if (o.isMesh) { o.material.flatShading = true; o.material.needsUpdate = true; } });
+    sc.add(g.scene); const b = new THREE.Box3().setFromObject(g.scene), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length();
+    ctl.target.copy(c); cam.position.copy(c).add(new THREE.Vector3(r * 0.9, r * 0.5, r * 1.1)); cam.near = r / 100; cam.far = r * 20; cam.updateProjectionMatrix();
+    let tris = 0; g.scene.traverse((o) => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+    el.insertAdjacentHTML('beforeend', `<span class="tag" style="position:absolute;left:4px;bottom:4px">${Math.round(tris)} triángulos</span>`);
+    v.ok = true;
+  });
+  visores.push(v); return v;
+}
+(function bucle() {
+  for (const v of visores) {
+    if (!v.ok || !v.el.isConnected) continue;
+    const r = v.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !r.width) continue;
+    const k = v.pix ? 0.34 : 1, w = Math.max(2, Math.round(r.width * k)), h = Math.max(2, Math.round(r.height * k));
+    R3.setSize(w, h, false); v.cam.aspect = w / h; v.cam.updateProjectionMatrix(); v.ctl.update(); R3.render(v.sc, v.cam);
+    if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; }
+    v.ctx.imageSmoothingEnabled = false; v.ctx.clearRect(0, 0, w, h); v.ctx.drawImage(R3.domElement, 0, 0);
+  }
+  requestAnimationFrame(bucle);
+})();
+
+// ---------- onda de audio ----------
+async function onda(canvas, url) {
+  const buf = await (await fetch(url)).arrayBuffer(); const ac = new AudioContext(); const a = await ac.decodeAudioData(buf);
+  const d = a.getChannelData(0), W = canvas.width = canvas.clientWidth * 2, H = canvas.height = 240, g = canvas.getContext('2d');
+  g.fillStyle = '#090a10'; g.fillRect(0, 0, W, H); const paso = Math.floor(d.length / W);
+  for (let x = 0; x < W; x++) { let m = 0; for (let i = 0; i < paso; i += 8) m = Math.max(m, Math.abs(d[x * paso + i])); const h = m * H * 0.9; g.fillStyle = x % 4 < 2 ? '#2fb6e8' : '#1a6a9a'; g.fillRect(x, H / 2 - h / 2, 1, h); }
+  return a.duration;
+}
+
+// ---------- estado ----------
+async function listar() {
+  const l = await (await fetch('/api/videos')).json();
+  if (!SLUG && l.length) SLUG = l[0].slug;
+  $('#sel').innerHTML = l.map((v) => `<option ${v.slug === SLUG ? 'selected' : ''}>${esc(v.slug)}</option>`).join('');
+}
+$('#sel').onchange = (e) => { SLUG = e.target.value; history.replaceState(0, '', '?v=' + encodeURIComponent(SLUG)); cargar(); };
+
+async function cargar() {
+  es?.close(); EV = []; visores.length = 0;
+  for (const id of ['#log', '#secModelos', '#secImgs']) $(id).innerHTML = '';
+  if (!SLUG) return;
+  ETAPAS = await (await fetch('/api/etapas')).json();
+  $('#etapas').innerHTML = ETAPAS.map(([k, n], i) => `<div class="et" id="et-${k}"><div class="n">${String(i + 1).padStart(2, '0')}</div><div class="nom">${n}</div><div class="ms">pendiente</div><div class="bar"><i></i></div></div>`).join('');
+  es = new EventSource(`/sse?v=${encodeURIComponent(SLUG)}`);
+  es.onopen = () => { $('#estado').className = 'pill vivo'; $('#estado').textContent = 'EN VIVO'; };
+  es.onerror = () => { $('#estado').className = 'pill'; $('#estado').textContent = 'reconectando…'; };
+  es.onmessage = (m) => { const e = JSON.parse(m.data); EV.push(e); aplicar(e, EV.length > 0); };
+}
+setInterval(() => { if (!EV.length) return; const fin = EV.findLast((e) => e.etapa === 'entrega' && e.estado === 'ok'), s = Math.round(((fin ? fin.t : Date.now()) - EV[0].t) / 1000);
+  $('#tiempo').textContent = `${fin ? '✔ ' : ''}${Math.floor(s / 3600) ? Math.floor(s / 3600) + 'h ' : ''}${Math.floor(s / 60) % 60}:${String(s % 60).padStart(2, '0')}`; }, 1000);
+
+const SEC = {};
+function aplicar(e) {
+  // diagrama
+  const el = $('#et-' + e.etapa);
+  if (el) {
+    document.querySelectorAll('.et.activa').forEach((x) => { if (x !== el) x.classList.remove('activa'); });
+    el.classList.remove('activa', 'ok', 'aviso', 'error');
+    el.classList.add(e.estado === 'inicio' || e.estado === 'progreso' || e.estado === 'nota' ? 'activa' : e.estado);
+    el.querySelector('.ms').textContent = e.msg || e.estado;
+    if (e.datos?.total) el.querySelector('.bar i').style.width = (100 * (e.datos.frame ?? e.datos.hecho ?? 0) / e.datos.total) + '%';
+    else if (e.estado === 'ok') el.querySelector('.bar i').style.width = '100%';
+    const it = EV.filter((x) => x.etapa === e.etapa && x.estado === 'ok').length; if (it > 1) { el.querySelector('.it')?.remove(); el.insertAdjacentHTML('beforeend', `<span class="it">×${it}</span>`); }
+    $('#etapaAct').textContent = (ETAPAS.find((x) => x[0] === e.etapa) || [, e.etapa])[1];
+  }
+  // registro
+  const div = document.createElement('div'); div.className = 'ev ' + e.estado;
+  div.innerHTML = `<span class="h">${hora(e.t)}</span><span><span class="e">${esc(e.etapa)}</span> ${esc(e.msg)}${e.img ? `<br><img src="${F(e.img)}">` : ''}</span>`;
+  div.onclick = () => ahora(e); $('#log').prepend(div); $('#nev').textContent = EV.length;
+  if (e.estado !== 'progreso' || e.img) ahora(e); else progresoAhora(e);
+  seccion(e);
+}
+
+function progresoAhora(e) {
+  $('#ahoraTit').textContent = (ETAPAS.find((x) => x[0] === e.etapa) || [, e.etapa])[1];
+  $('#ahoraMsg').textContent = e.msg; $('#ahoraHora').textContent = hora(e.t);
+  if (e.datos?.total) {
+    let p = $('#ahoraVista .prog'); if (!p) { $('#ahoraVista').innerHTML = '<div style="width:80%"><div class="prog"><i></i><span></span></div><canvas id="fpsG" height="120" style="width:100%;background:#090a10"></canvas></div>'; p = $('#ahoraVista .prog'); }
+    const k = (e.datos.frame ?? e.datos.hecho) / e.datos.total; p.querySelector('i').style.width = (k * 100) + '%';
+    p.querySelector('span').textContent = `${e.datos.frame ?? e.datos.hecho}/${e.datos.total}  ${e.datos.fps ? e.datos.fps + ' fps' : ''}`;
+    const c = $('#fpsG'); if (c && e.datos.fps) { const g = c.getContext('2d'); c.width = c.clientWidth; const pts = EV.filter((x) => x.etapa === e.etapa && x.datos?.fps).slice(-120); const mx = Math.max(...pts.map((x) => x.datos.fps)) * 1.2;
+      g.fillStyle = '#2fb6e8'; pts.forEach((x, i) => { const h = x.datos.fps / mx * 110; g.fillRect(i * c.width / 120, 118 - h, c.width / 120 - 1, h); }); }
+  }
+}
+
+function ahora(e) {
+  $('#ahoraTit').textContent = (ETAPAS.find((x) => x[0] === e.etapa) || [, e.etapa])[1];
+  $('#ahoraMsg').textContent = e.msg; $('#ahoraHora').textContent = hora(e.t);
+  const v = $('#ahoraVista');
+  if (e.glb) { v.innerHTML = ''; const d = document.createElement('div'); d.style.cssText = 'position:absolute;inset:0'; v.appendChild(d); visor(d, F(e.glb)); }
+  else if (e.img) v.innerHTML = `<img src="${F(e.img)}">`;
+  else if (e.archivo && /\.mp4$/.test(e.archivo)) v.innerHTML = `<video src="${F(e.archivo)}" controls autoplay muted loop></video>`;
+  else if (e.datos?.total) progresoAhora(e);
+  else if (e.datos && typeof e.datos === 'object') v.innerHTML = `<pre style="font:12px var(--mono);white-space:pre-wrap;max-height:520px;overflow:auto;width:100%;margin:0;padding:10px">${esc(JSON.stringify(e.datos, null, 2))}</pre>`;
+}
+
+async function seccion(e) {
+  const d = e.datos;
+  if (e.etapa === 'temas' && Array.isArray(d)) {
+    const max = Math.max(...d.map((x) => x.total ?? 0), 1), cols = ['gancho', 'audiencia', 'visual', 'verificable', 'retencion'].filter((c) => d.some((x) => x[c] != null));
+    const best = d.reduce((a, b) => ((b.total ?? 0) > (a.total ?? 0) ? b : a), d[0]);
+    $('#secTemas').innerHTML = `<table><tr><th>Tema</th>${cols.map((c) => `<th>${c}</th>`).join('')}<th>Total</th><th></th><th>Por qué</th></tr>${d.slice().sort((a, b) => (b.total ?? 0) - (a.total ?? 0)).map((x) => `<tr class="${x === best ? 'top' : ''}"><td>${esc(x.tema)}</td>${cols.map((c) => `<td>${x[c] ?? ''}</td>`).join('')}<td><b>${x.total ?? ''}</b></td><td><div class="barra"><i style="width:${100 * (x.total ?? 0) / max}%"></i></div></td><td style="color:#8d8a9a">${esc(x.por_que || '')}</td></tr>`).join('')}</table>`;
+  }
+  if (e.etapa === 'eleccion' && e.estado === 'ok') $('#secTemas').insertAdjacentHTML('afterbegin', `<div class="esc"><div class="k">ELEGIDO</div><div class="tx"><em>${esc(e.msg)}</em></div>${d?.razon ? `<div class="pl">${esc(d.razon)}</div>` : ''}</div>`);
+  if (e.etapa === 'retencion' && d) {
+    const hooks = d.hooks || [], tec = d.tecnicas || [], ap = d.aplicadas || [];
+    $('#secRet').innerHTML = `<div class="grid"><div class="card"><h3>Hooks</h3>${hooks.map((h) => `<div style="margin:6px 0">${h.elegido ? '★ ' : ''}${esc(h.texto)} <span class="tag">${h.nota ?? ''}</span>${h.tipo ? `<span class="tag">${esc(h.tipo)}</span>` : ''}</div>`).join('') || '—'}</div>
+      <div class="card"><h3>Técnicas investigadas</h3><ul>${tec.map((t) => `<li>${esc(t.nombre || t)}${t.fuente ? ` <span class="tag">${esc(t.fuente)}</span>` : ''}</li>`).join('')}</ul></div>
+      <div class="card"><h3>Aplicadas en este vídeo</h3><ul>${ap.map((t) => `<li><b>${esc(t.t ?? '')}</b> ${esc(t.que || t)}</li>`).join('')}</ul></div></div>`;
+  }
+  if ((e.etapa === 'guion' || e.etapa === 'plan') && e.estado === 'ok') {
+    try {
+      const g = await (await fetch(F('guion.json'))).json();
+      const pal = g.escenas.map((s) => s.texto || '').join(' ').split(/\s+/).filter(Boolean).length;
+      $('#guionInfo').textContent = `${g.escenas.length} escenas · ${pal} palabras`;
+      $('#secGuion').innerHTML = `<div class="esc" style="border-color:var(--ama)"><div class="k">TÍTULO</div><div class="tx"><em>${esc([].concat(g.titulo).join(' '))}</em></div></div>` + g.escenas.map((s, i) => `<div class="esc"><div class="k">${String(i + 1).padStart(2, '0')} · ${esc(s.anim)}${s.fondo ? ' · fondo ' + esc(s.fondo) : ''}${s.retencion ? ' · ' + esc(s.retencion) : ''}</div>
+        <div class="tx">${esc(s.texto || '').replace(/\*([^*]+)\*/g, '<em>$1</em>')}</div>${s.plano ? `<div class="pl">🎬 ${esc(typeof s.plano === 'string' ? s.plano : JSON.stringify(s.plano))}</div>` : ''}</div>`).join('');
+    } catch {}
+  }
+  if (e.etapa === 'modelos' && (e.glb || e.img)) {
+    if ($('#secModelos .vacio')) $('#secModelos').innerHTML = '';
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h3>${esc(d?.nombre || e.msg)} <span class="tag">${hora(e.t)}</span></h3>${e.glb ? '<div class="v3"></div>' : ''}${e.img ? `<img src="${F(e.img)}">` : ''}${d?.problemas ? d.problemas.map((p) => `<span class="tag mal">${esc(p)}</span>`).join('') : ''}${d?.caras ? `<span class="tag">${d.caras} caras</span>` : ''}`;
+    $('#secModelos').prepend(c); if (e.glb) visor(c.querySelector('.v3'), F(e.glb));
+  }
+  if (e.etapa === 'voz' && e.estado === 'ok') {
+    $('#secAudio').innerHTML = `<canvas class="wave"></canvas><audio controls src="${F('audio.wav')}?${e.t}" style="width:100%;margin-top:8px"></audio><div class="vacio" id="durA"></div>`;
+    onda($('#secAudio canvas'), F('audio.wav') + '?' + e.t).then((s) => { $('#durA').textContent = `${s.toFixed(1)} s de audio (voz + efectos)`; }).catch(() => {});
+  }
+  if (e.etapa === 'render') {
+    if (e.datos?.total) $('#secRender').innerHTML = `<div class="prog"><i style="width:${100 * e.datos.frame / e.datos.total}%"></i><span>${e.datos.frame}/${e.datos.total} fotogramas · ${e.datos.fps ?? ''} fps</span></div>`;
+    if (e.estado === 'ok' && e.archivo) $('#secRender').innerHTML = `<video src="${F(e.archivo)}?${e.t}" controls muted style="max-height:420px"></video><div class="vacio">${esc(e.msg)}</div>`;
+  }
+  if (e.img && ['previa', 'grading', 'qa', 'render', 'animacion', 'mejora'].includes(e.etapa)) {
+    if ($('#secImgs .vacio')) $('#secImgs').innerHTML = '';
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h3>${esc(e.etapa)} · ${esc(e.msg)}</h3><a href="${F(e.img)}" target="_blank"><img src="${F(e.img)}"></a>`;
+    $('#secImgs').prepend(c);
+  }
+  if (e.etapa === 'grading' && d?.antes && d?.despues) {
+    const c = document.createElement('div'); c.className = 'card'; c.style.gridColumn = 'span 2';
+    c.innerHTML = `<h3>Grading: arrastra para comparar</h3><div class="cmp"><img src="${F(d.despues)}"><div class="b"><img src="${F(d.antes)}"></div></div>`;
+    $('#secImgs').prepend(c); const cmp = c.querySelector('.cmp'), b = c.querySelector('.b');
+    const ajusta = () => { b.querySelector('img').style.height = cmp.clientHeight + 'px'; }; c.querySelector('img').onload = ajusta;
+    cmp.onpointermove = (ev) => { const r = cmp.getBoundingClientRect(); b.style.width = (100 * (ev.clientX - r.left) / r.width) + '%'; ajusta(); };
+  }
+  if (e.etapa === 'qa' && e.estado !== 'inicio' && e.estado !== 'progreso') {
+    try {
+      const q = await (await fetch(F('qa.json') + '?' + e.t)).json();
+      $('#secQA').innerHTML = `<canvas id="mov" style="width:100%;height:160px;background:#090a10;border:2px solid var(--line)"></canvas>
+        <div class="grid" style="margin-top:10px"><div class="card"><h3>Problemas (${q.problemas.length})</h3>${q.problemas.map((p) => `<div><span class="tag ${p.grave ? 'mal' : ''}">${p.t?.toFixed?.(1) ?? ''} s</span> ${esc(p.tipo)}: ${esc(p.detalle)}</div>`).join('') || '<div class="vacio">ninguno</div>'}</div>
+        <div class="card"><h3>Medidas</h3>${Object.entries(q.medidas || {}).map(([k, v]) => `<div>${esc(k)}: <b>${esc(v)}</b></div>`).join('')}</div></div>`;
+      const c = $('#mov'), g = c.getContext('2d'); c.width = c.clientWidth * 2; c.height = 320; const m = q.movimiento || [], mx = Math.max(...m, 1);
+      (q.escenas || []).forEach((t) => { g.fillStyle = '#3e4864'; g.fillRect(t / q.duracion * c.width, 0, 2, c.height); });
+      m.forEach((v, i) => { const h = v / mx * 300; g.fillStyle = v < (q.umbralQuieto ?? 0) ? '#e8503a' : '#2fb6e8'; g.fillRect(i / m.length * c.width, 318 - h, Math.max(1, c.width / m.length), h); });
+      q.problemas.forEach((p) => { g.fillStyle = '#ffc94a'; g.fillRect(p.t / q.duracion * c.width - 2, 0, 4, 16); });
+    } catch {}
+  }
+  if (e.etapa === 'revision3d' && d?.modelos) {
+    $('#secRev').innerHTML = d.modelos.map((m) => `<div class="card" style="margin-bottom:8px"><h3>${esc(m.nombre)} <span class="tag">${m.nota ?? ''}/10</span></h3><ul>${(m.problemas || []).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>${m.arreglado ? '<span class="tag">arreglado</span>' : ''}</div>`).join('');
+  }
+  if (e.etapa === 'puntuacion' && d?.nota != null) {
+    const notas = EV.filter((x) => x.etapa === 'puntuacion' && x.datos?.nota != null);
+    $('#notaHdr').textContent = `nota ${d.nota}/10`; $('#iter').textContent = `iteración ${d.iteracion ?? notas.length}`;
+    $('#secNota').innerHTML = `<div style="display:flex;gap:16px;align-items:flex-end"><div class="nota ${d.nota >= 9 ? 'buena' : ''}">${d.nota}</div><div class="vacio">${d.nota >= 9 ? 'listo para entregar' : 'por debajo de 9 → se mejora'}</div></div>
+      <canvas id="notasG" height="90" style="width:100%;margin:10px 0;background:#090a10"></canvas>
+      ${d.criterios ? `<table>${Object.entries(d.criterios).map(([k, v]) => `<tr><td>${esc(k)}</td><td><b>${v}</b></td><td><div class="barra"><i style="width:${v * 10}%"></i></div></td></tr>`).join('')}</table>` : ''}
+      <h3 style="font:700 12px var(--mono);color:var(--ama)">A mejorar</h3><ul>${(d.mejoras || []).map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`;
+    const c = $('#notasG'), g = c.getContext('2d'); c.width = c.clientWidth; g.strokeStyle = '#3e4864'; g.beginPath(); g.moveTo(0, 90 - 81); g.lineTo(c.width, 90 - 81); g.stroke();
+    notas.forEach((x, i) => { const w = c.width / Math.max(notas.length, 6); g.fillStyle = x.datos.nota >= 9 ? '#4ec060' : '#f07820'; g.fillRect(i * w + 4, 90 - x.datos.nota * 9, w - 8, x.datos.nota * 9); });
+  }
+  if (e.etapa === 'entrega' && e.estado === 'ok') {
+    $('#secEntrega').innerHTML = `${e.archivo ? `<video src="${F(e.archivo)}?${e.t}" controls></video>` : ''}${d?.archivos ? `<div style="margin-top:10px">${d.archivos.map((a) => `<a class="tag" href="${F(a)}" target="_blank">${esc(a)}</a>`).join('')}</div>` : ''}<div class="vacio">${esc(e.msg)}</div>`;
+  }
+}
+
+await listar(); cargar();
+setInterval(listar, 5000);
+</script>
+</body>
+</html>

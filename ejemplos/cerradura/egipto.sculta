@@ -1,0 +1,14 @@
+# Cerrojo egipcio de pines de madera (h. 2000-1000 a.C.; ej. Khorsabad). Corte por la mitad (mitad trasera, y>0).
+# Puerta vertical de tablones; caja alta fija a la puerta con 4 pines que caen en los agujeros del cerrojo; el cerrojo
+# horizontal entra en el cerradero del marco (izquierda). La llave (vara en L con 4 clavijas) entra por el canal del
+# cerrojo, abierto solo por la derecha; al subirla 0,36 sus clavijas sacan los pines y el cerrojo desliza a la derecha.
+def tras() = box(30, 4, 30, at=(0, 2, 0))
+def cerrojo() = box(8, 1.0, 1.0) | bevel(sharp, 0.06) | cut(box(7.6, 0.5, 0.6, at=(0.7, 0, -0.15))) | cut(cyl(0.13, 0.5, segs=12, at=(-1.2, 0, 0.36))) | cut(cyl(0.13, 0.5, segs=12, at=(-0.6, 0, 0.36))) | cut(cyl(0.13, 0.5, segs=12, at=(0, 0, 0.36))) | cut(cyl(0.13, 0.5, segs=12, at=(0.6, 0, 0.36)))
+eg_cerrojo = cerrojo() | intersect(tras()) | mat("madera_cerrojo", color=(0.80,0.60,0.34), roughness=0.85)
+def caja() = box(3.2, 1.3, 3.0, at=(-0.3, 0, 1.0)) | bevel(sharp, 0.08) | cut(box(4, 1.5, 1.08, at=(-0.3, 0, 0))) | cut(cyl(0.135, 1.7, segs=12, at=(-1.2, 0, 1.37))) | cut(cyl(0.135, 1.7, segs=12, at=(-0.6, 0, 1.37))) | cut(cyl(0.135, 1.7, segs=12, at=(0, 0, 1.37))) | cut(cyl(0.135, 1.7, segs=12, at=(0.6, 0, 1.37)))
+eg_soporte = caja() | intersect(tras()) | mat("madera_caja", color=(0.66,0.42,0.22), roughness=0.9)
+def marco() = box(1.4, 1.2, 14, at=(-4.6, 0.4, 0)) | cut(box(1.0, 0.9, 1.1, at=(-4.2, 0.1, 0)))
+eg_grapa = marco() | intersect(tras()) | mat("piedra", color=(0.55,0.50,0.44), roughness=0.95)
+eg_pin = cyl(0.11, 1.4, segs=10, at=(0, 0, 0.7)) | bevel(top_rim, 0.03) | mat("madera_pin", color=(0.92,0.78,0.52), roughness=0.8) | move(0, 0, -6)
+eg_llave = box(6.4, 0.36, 0.16, at=(1.8, 0, -0.35)) | add(cyl(0.09, 0.42, segs=10, at=(-1.2, 0, -0.06))) | add(cyl(0.09, 0.42, segs=10, at=(-0.6, 0, -0.06))) | add(cyl(0.09, 0.42, segs=10, at=(0, 0, -0.06))) | add(cyl(0.09, 0.42, segs=10, at=(0.6, 0, -0.06))) | add(box(0.4, 0.4, 2.2, at=(5.0, 0, 0.7)) | bevel(sharp, 0.06)) | mat("madera_llave", color=(0.55,0.36,0.20), roughness=0.85)
+eg_puerta = box(8, 0.3, 14, at=(0.1, 0.68, 0)) | cut(box(0.06, 0.1, 14.2, at=(-2.0, 0.53, 0))) | cut(box(0.06, 0.1, 14.2, at=(0.0, 0.53, 0))) | cut(box(0.06, 0.1, 14.2, at=(2.0, 0.53, 0))) | mat("madera_puerta", color=(0.30,0.19,0.11), roughness=0.95)

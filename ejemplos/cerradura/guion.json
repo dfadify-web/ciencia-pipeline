@@ -1,0 +1,244 @@
+{
+ "titulo": [
+  "¿CÓMO SABE TU CERRADURA",
+  "QUE ES TU LLAVE?"
+ ],
+ "estilo": "resulta-8bit",
+ "grade": "calido",
+ "gradeFinal": "suave",
+ "fondo": "taller",
+ "voz": "es-ES-AlvaroNeural",
+ "ritmo": "+6%",
+ "hashtags": [
+  "#ciencia",
+  "#curiosidades",
+  "#cerradura",
+  "#comofunciona",
+  "#sabiasque"
+ ],
+ "post": "¿Cómo sabe tu cerradura que esa es TU llave? 🔑 No la lee: la mide, con cinco pilas de pines y una línea invisible.\n\nY la idea tiene miles de años.",
+ "fuentes": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+   "apoya": "Rotor, cuerpo, pines de llave, pines superiores, muelles y línea de corte; los egipcios usaban cerrojos de pines de madera"
+  },
+  {
+   "url": "https://home.howstuffworks.com/home-improvement/household-safety/lock-picking1.htm",
+   "apoya": "La llave correcta alinea el corte entre pines con la línea de corte y el rotor gira"
+  },
+  {
+   "url": "https://lemelson.mit.edu/resources/linus-yale",
+   "apoya": "Linus Yale Jr. patentó el cilindro de pines moderno en el siglo XIX, basado en el principio egipcio"
+  },
+  {
+   "url": "https://www.smith.edu/bigbad/historyscitech/museum/ancient_inventions/hsc09b.htm",
+   "apoya": "Cerradura egipcia de pines de madera, hace miles de años"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7337639",
+   "apoya": "Combinaciones = alturas ^ número de pines; ~10 alturas por pin (5 pines → 100.000 teóricas)"
+  }
+ ],
+ "escenas": [
+  {
+   "anim": "cer_gancho",
+   "texto": "¿Cómo sabe tu *cerradura* que esta es *tu* llave?",
+   "retencion": "gancho: pregunta + acción ya empezada",
+   "plano": {
+    "camara": "primer plano 3/4 de la cara de la cerradura, empuje lento",
+    "accion": "una mano mete la llave en la ranura",
+    "modelos": [
+     "cerradura",
+     "llave",
+     "mano"
+    ],
+    "cues": {
+     "cerradura": "golpe de cámara a la ranura",
+     "tu": "la llave entra hasta el hombro"
+    }
+   }
+  },
+  {
+   "anim": "cer_mide",
+   "texto": "No la lee: la *mide*. Y para verlo, hay que *cortarla* por la mitad.",
+   "retencion": "promesa + bucle abierto",
+   "plano": {
+    "camara": "la cámara gira a perfil",
+    "accion": "regla de medir aparece sobre los dientes; en 'cortarla' un láser baja y la mitad delantera se separa",
+    "modelos": [
+     "cerradura",
+     "llave"
+    ],
+    "cues": {
+     "mide": "regla con marcas sobre los dientes",
+     "cortarla": "láser + mitad delantera sale disparada"
+    }
+   }
+  },
+  {
+   "anim": "cer_partes",
+   "texto": "Dentro hay un cilindro que gira, el *rotor*, metido en un *cuerpo* fijo.",
+   "paso": "ROTOR Y CUERPO",
+   "retencion": "una idea por plano",
+   "plano": {
+    "camara": "corte de frente, plano medio",
+    "accion": "rotor se ilumina y hace amago de girar; cuerpo se ilumina",
+    "modelos": [
+     "cerradura (mitad trasera)"
+    ],
+    "cues": {
+     "rotor": "etiqueta ROTOR + brillo",
+     "cuerpo": "etiqueta CUERPO"
+    }
+   }
+  },
+  {
+   "anim": "cer_pines",
+   "texto": "Lo atraviesan cinco *agujeros*. En cada uno, dos *pines* y un *muelle* que empuja hacia abajo.",
+   "retencion": "interrupción cada palabra",
+   "plano": {
+    "camara": "acercamiento a la torre",
+    "accion": "agujeros se marcan uno a uno; los pines caen en orden; los muelles se comprimen y empujan",
+    "modelos": [
+     "pines",
+     "muelles"
+    ],
+    "cues": {
+     "agujeros": "5 marcas",
+     "pines": "pines caen",
+     "muelle": "muelles bajan"
+    }
+   }
+  },
+  {
+   "anim": "cer_bloqueo",
+   "texto": "Sin llave, los pines de arriba quedan *a caballo* entre los dos. Por eso no *gira*.",
+   "paso": "BLOQUEADA",
+   "retencion": "problema antes de la solución",
+   "plano": {
+    "camara": "plano de la línea de corte",
+    "accion": "línea de corte discontinua; pines superiores en rojo cruzándola; el rotor intenta girar y choca",
+    "modelos": [
+     "cerradura"
+    ],
+    "cues": {
+     "caballo": "línea + pines en rojo",
+     "gira": "amago de giro y tope"
+    }
+   }
+  },
+  {
+   "anim": "cer_llave",
+   "texto": "Al meter la llave, cada *diente* levanta su pareja de pines…",
+   "retencion": "escena estrella",
+   "plano": {
+    "camara": "travelling lateral siguiendo la punta",
+    "accion": "la llave entra; cada pin sube y baja por las rampas según el perfil real",
+    "modelos": [
+     "llave",
+     "pines",
+     "muelles"
+    ],
+    "cues": {
+     "diente": "foco en un diente"
+    }
+   }
+  },
+  {
+   "anim": "cer_linea",
+   "texto": "…hasta que cada hueco queda *justo* en la *línea de corte*.",
+   "retencion": "pago parcial",
+   "plano": {
+    "camara": "zoom a la línea",
+    "accion": "los 5 huecos se encienden alineados sobre la línea",
+    "modelos": [
+     "cerradura"
+    ],
+    "cues": {
+     "justo": "los huecos brillan",
+     "línea": "línea de corte se ilumina entera"
+    }
+   }
+  },
+  {
+   "anim": "cer_gira",
+   "texto": "Cinco de cinco en línea, y el rotor *gira*. *Clac*.",
+   "paso": "ABIERTA",
+   "retencion": "pago principal",
+   "plano": {
+    "camara": "vista frontal 3/4",
+    "accion": "contador 1..5 y el rotor con la llave gira 90°; la leva empuja",
+    "modelos": [
+     "cerradura",
+     "llave"
+    ],
+    "cues": {
+     "gira": "giro",
+     "clac": "golpe de cámara"
+    }
+   }
+  },
+  {
+   "anim": "cer_falla",
+   "texto": "Pero si un diente se pasa unas *décimas* de milímetro, ese pin cruza la línea… y se *bloquea*.",
+   "retencion": "re-hook a mitad + segundo bucle",
+   "plano": {
+    "camara": "zoom al tercer pin",
+    "accion": "llave mala entra; el tercer pin queda 0,7 mm por encima; rojo; el rotor choca",
+    "modelos": [
+     "llave mala",
+     "pines"
+    ],
+    "cues": {
+     "décimas": "lupa con 0,7 mm",
+     "bloquea": "choque"
+    }
+   }
+  },
+  {
+   "anim": "cer_cuenta",
+   "texto": "Con cinco pines y unas diez alturas, salen en teoría hasta *cien mil* llaves distintas.",
+   "retencion": "escalada con número",
+   "plano": {
+    "camara": "fondo de llaves que se multiplican",
+    "accion": "rejilla de llaves con perfiles distintos y contador hasta 100.000",
+    "modelos": [
+     "llave"
+    ],
+    "cues": {
+     "cien": "contador llega a 100.000"
+    }
+   }
+  },
+  {
+   "anim": "cer_egipto",
+   "texto": "Y lo más loco: la idea tiene miles de años. Los *egipcios* ya la usaban… con pines de *madera*.",
+   "fondo": "taller",
+   "retencion": "giro final",
+   "plano": {
+    "camara": "cerrojo de madera de frente",
+    "accion": "llave de madera entra bajo los pines y los levanta; el cerrojo se desliza",
+    "modelos": [
+     "cerrojo egipcio"
+    ],
+    "cues": {
+     "egipcios": "aparece el cerrojo",
+     "madera": "los pines suben"
+    }
+   }
+  },
+  {
+   "anim": "cer_cierre",
+   "texto": "Envíaselo a quien siempre pierde las *llaves*.",
+   "retencion": "CTA + bucle con el inicio",
+   "plano": {
+    "camara": "hoja de compartir",
+    "accion": "el dedo pulsa Enviar; al final vuelve el plano de la llave entrando",
+    "modelos": [],
+    "cues": {
+     "llaves": "llave cae"
+    }
+   }
+  }
+ ]
+}
