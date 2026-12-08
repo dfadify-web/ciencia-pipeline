@@ -51,7 +51,7 @@ Evitar temas ya hechos (`ls ciencia/`) y consejos médicos.
 
 ### 4. guion — `ciencia/<slug>/guion.json`
 Formato de `ciencia-reels` + estos campos: `"estilo":"resulta-8bit"`, `"grade":"calido|frio|cine|laboratorio|neutro"`,
-`"gradeFinal":"suave|calido|frio|cine"`, `"fondo"`, `"titulo"`, `"fuentes"`, `"post"`, `"hashtags"`. 140-175 palabras, 45-65 s.
+`"gradeFinal":"suave|calido|frio|cine"`, **`"voz":"it-IT-GiuseppeMultilingualNeural"`** (voz por defecto elegida por el usuario: Giuseppe multilingüe, lee el texto en español), `"fondo"`, `"titulo"`, `"fuentes"`, `"post"`, `"hashtags"`. 140-175 palabras, 45-65 s.
 Por escena: `texto` (con `*claves*`, una cada 2-3 s), `anim`, `paso` opcional ("SALVA VIDAS"), `grade` opcional,
 `retencion` (qué técnica aplica esa escena) y **`plano`** (siguiente etapa). `seg $S guion ok "Guion v1" --archivo ciencia/$S/guion.json`
 
